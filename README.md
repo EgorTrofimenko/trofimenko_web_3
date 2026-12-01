@@ -23,4 +23,10 @@ trofimenko_web_3/
 ├── data/
 └── index.html
 
-Ссылка на деплой: 
+## Технологии
+- HTML5
+- CSS3 (CSS-переменные, Grid, Flexbox, анимации)
+- JavaScript (ES6+, без фреймворков)
+- LocalStorage API
+
+Ссылка на деплой: https://egortrofimenko.github.io/trofimenko_web_3/
