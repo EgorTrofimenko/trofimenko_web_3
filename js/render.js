@@ -1,12 +1,34 @@
 const Render = {
     boardEl: null,
     tileLayer: null,
-    tileElements: new Map(), 
+    tileElements: new Map(),
+    cellPositions: [], 
 
     init() {
         this.boardEl = document.getElementById('board');
         this.createBackgroundCells();
         this.createTileLayer();
+        this.updateCellPositions();
+        window.addEventListener('resize', () => {
+            this.updateCellPositions();
+            this.fullRender(GameState.grid);
+        });
+    },
+
+    updateCellPositions() {
+        this.cellPositions = [];
+        const cells = this.boardEl.querySelectorAll('.cell');
+        const boardRect = this.boardEl.getBoundingClientRect();
+
+        cells.forEach(cell => {
+            const rect = cell.getBoundingClientRect();
+            this.cellPositions.push({
+                top: rect.top - boardRect.top,
+                left: rect.left - boardRect.left,
+                width: rect.width,
+                height: rect.height
+            });
+        });
     },
 
     createBackgroundCells() {
@@ -22,19 +44,18 @@ const Render = {
         this.tileLayer.className = 'tile-layer';
         this.tileLayer.style.cssText = `
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
         `;
         this.boardEl.appendChild(this.tileLayer);
     },
 
     getTilePosition(r, c) {
-        const gap = 10;
-        const cellSize = 100;
-        return {
-            top: gap + r * (cellSize + gap),
-            left: gap + c * (cellSize + gap)
-        };
+        const index = r * 4 + c;
+        return this.cellPositions[index] || { top: 0, left: 0, width: 100, height: 100 };
     },
 
     createTileElement(id, value, r, c, isNew = false) {
@@ -47,6 +68,8 @@ const Render = {
         const pos = this.getTilePosition(r, c);
         tile.style.top = `${pos.top}px`;
         tile.style.left = `${pos.left}px`;
+        tile.style.width = `${pos.width}px`;
+        tile.style.height = `${pos.height}px`;
 
         this.tileLayer.appendChild(tile);
         this.tileElements.set(id, tile);
@@ -95,6 +118,7 @@ const Render = {
     },
 
     fullRender(grid) {
+        this.updateCellPositions();
         for (const el of this.tileElements.values()) el.remove();
         this.tileElements.clear();
 

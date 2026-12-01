@@ -7,7 +7,7 @@
     --color-text-dark: #776e65;
     --color-text-light: #f9f6f2;
 
-    --board-size: 420px;
+    --board-size: 450px;
     --cell-size: 100px;
     --gap: 10px;
     --radius: 6px;
@@ -112,6 +112,7 @@ body {
 .game {
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .game__board {
@@ -135,8 +136,6 @@ body {
 
 .tile {
     position: absolute;
-    width: var(--cell-size);
-    height: var(--cell-size);
     border-radius: var(--radius);
     display: flex;
     justify-content: center;
@@ -341,4 +340,49 @@ body {
     .tile--super {
         font-size: 16px;
     }
+
+}
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.mobile-controls__row {
+    display: flex;
+    gap: 10px;
+}
+
+.mobile-controls__btn {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-controls__btn:hover {
+    background-color: var(--color-accent-dark);
+}
+
+.mobile-controls__btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 600px) {
+    .mobile-controls {
+        display: flex;
+    }
+}
+
+body.modal-open .mobile-controls {
+    display: none;
 }

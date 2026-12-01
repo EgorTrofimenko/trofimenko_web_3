@@ -27,6 +27,15 @@
             <div class="game__board" id="board">
             </div>
         </main>
+        <div class="mobile-controls" id="mobile-controls">
+            <button class="mobile-controls__btn" data-direction="up" type="button">↑</button>
+            <div class="mobile-controls__row">
+                <button class="mobile-controls__btn" data-direction="left" type="button">←</button>
+                <button class="mobile-controls__btn" data-direction="down" type="button">↓</button>
+                <button class="mobile-controls__btn" data-direction="right" type="button">→</button>
+            </div>
+        </div>
+
 
         <div class="modal modal--gameover" id="modal-gameover" hidden>
             <div class="modal__content">
@@ -69,6 +78,7 @@
     <script src="data/config.js"></script>
     <script src="js/game.js"></script>
     <script src="js/render.js"></script>
+    <script src="js/storage.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
