@@ -4,8 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2048</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>2048</h1>
-</body>
-</html>
+    <div class="wrapper">
+        <header class="header">
+            <h1 class="header__title">2048</h1>
+            <div class="header__score">
+                <span class="header__score-label">Счёт</span>
+                <span class="header__score-value" id="score">0</span>
+            </div>
+        </header>
+
+        <nav class="controls">
+            <button class="controls__btn" id="btn-new-game" type="button">Новая игра</button>
+            <button class="controls__btn" id="btn-undo" type="button">Отмена хода</button>
+            <button class="controls__btn" id="btn-leaderboard" type="button">Рекорды</button>
+        </nav>
+
+        <main class="game">
+            <div class="game__board" id="board">
+            </div>
+        </main>
+
+        <div class="modal modal--gameover" id="modal-gameover" hidden>
+            <div class="modal__content">
+                <h2 class="modal__title" id="gameover-title">Игра окончена!</h2>
+                <p class="modal__text" id="gameover-text">Введите ваше имя, чтобы сохранить результат</p>
+                <form class="modal__form" id="gameover-form">
+                    <input
+                        class="modal__input"
+                        id="player-name"
+                        type="text"
+                        placeholder="Ваше имя"
+                        maxlength="20"
+                        required
+                    >
+                    <button class="modal__btn" type="submit">Сохранить результат</button>
+                </form>
+                <button class="modal__btn modal__btn--restart" id="btn-restart" type="button">
+                    Начать заново
+                </button>
+            </div>
+        </div>
+
+        <div class="modal modal--leaderboard" id="modal-leaderboard" hidden>
+            <div class="modal__content">
+                <h2 class="modal__title">Топ-10 рекордов</h2>
+                <table class="leaderboard" id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Имя</th>
+                           
